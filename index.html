@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salgados do Reino | Fábrica de Sabores em Joinville</title>
+    <meta name="description" content="A maior fábrica de salgados de Joinville. Sob comando de Juan Pablo Stiegel, produzimos mais de 1 tonelada por dia para revenda e atacado.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: '#5c0b0b',
+                        mustard: '#d9a321',
+                        charcoal: '#0f0f0f',
+                        slateDark: '#161616',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        title: ['Outfit', 'sans-serif'],
+                    },
+                    animation: {
+                        'ticker': 'ticker 40s linear infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        ticker: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .glass-nav { background: rgba(15, 15, 15, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(217, 163, 33, 0.2); }
+        .ticker-mask { mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f0f0f; }
+        ::-webkit-scrollbar-thumb { background: #d9a321; border-radius: 10px; }
+        
+        #lgpd-modal { display: none; }
+        #lgpd-modal.open { display: flex; }
+    </style>
+</head>
+<body class="bg-charcoal text-gray-100 font-sans antialiased">
+
+    <!-- HEADER -->
+    <header class="fixed top-0 w-full z-50 glass-nav">
+        <div class="container mx-auto px-4 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="https://i.postimg.cc/y6ZJRkg6/Whats-App-Image-2026-07-13-at-21-35-24.jpg" alt="Logo Salgados do Reino" class="w-14 h-14 rounded-full border-2 border-mustard object-cover shadow-lg">
+                <div class="leading-none">
+                    <span class="font-title text-xl tracking-tighter uppercase block">Salgados</span>
+                    <span class="font-title text-mustard text-sm tracking-widest uppercase font-bold">do Reino</span>
+                </div>
+            </div>
+            
+            <nav class="hidden lg:flex gap-8 font-semibold text-[10px] uppercase tracking-widest">
+                <a href="#produtos" class="hover:text-mustard transition-colors">Produtos</a>
+                <a href="#cardapio" class="hover:text-mustard transition-colors">Cardápio</a>
+                <a href="#entrega" class="hover:text-mustard transition-colors">Rotas</a>
+                <a href="#contato" class="hover:text-mustard transition-colors">Unidade</a>
+            </nav>
+
+            <a href="https://wa.me/5547988884221" target="_blank" class="bg-mustard text-burgundy px-6 py-3 rounded-xl font-black text-[11px] uppercase hover:scale-105 transition-transform shadow-lg shadow-mustard/20">
+                Fazer Pedido Online
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/70 to-transparent z-10"></div>
+            <img src="https://i.postimg.cc/k4CHyVJb/Whats-App-Image-2026-07-13-at-21-36-28-(1).jpg" alt="Salgados Artesanais" class="w-full h-full object-cover opacity-40">
+        </div>
+
+        <div class="container mx-auto px-4 relative z-20">
+            <div class="max-w-4xl reveal active">
+                <h2 class="text-mustard font-title text-xl mb-4 tracking-[0.4em] uppercase font-bold italic">O Império da Gastronomia</h2>
+                <h1 class="text-6xl md:text-9xl font-title leading-[0.85] mb-8 uppercase font-black">QUALIDADE <br> <span class="text-mustard italic">QUE REINA.</span></h1>
+                <p class="text-gray-300 text-lg md:text-2xl mb-10 max-w-2xl leading-relaxed">
+                    Sob o comando de <strong>Juan Pablo Stiegel</strong>, produzimos diariamente mais de 1 tonelada de excelência para abastecer o seu comércio em Joinville e região.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-5">
+                    <a href="#cardapio" class="bg-burgundy hover:bg-red-900 text-white px-10 py-6 rounded-2xl font-bold text-xl text-center transition-all flex items-center justify-center gap-3 shadow-2xl">
+                        <i data-lucide="utensils-crosses"></i> Ver Cardápio
+                    </a>
+                    <a href="https://wa.me/5547988884221" target="_blank" class="border-2 border-mustard text-mustard hover:bg-mustard hover:text-burgundy px-10 py-6 rounded-2xl font-bold text-xl text-center transition-all">
+                        Seja um Parceiro
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATUS BAR -->
+    <section class="bg-slateDark border-y border-mustard/10 py-20">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <div class="reveal">
+                    <div class="text-6xl font-title text-mustard mb-2 counter font-black" data-target="10000">0</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-xs font-bold">Clientes / Mês</p>
+                </div>
+                <div class="reveal" style="transition-delay: 200ms;">
+                    <div class="text-6xl font-title text-mustard mb-2 counter font-black" data-target="250">0</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-xs font-bold">Comércios Parceiros</p>
+                </div>
+                <div class="reveal" style="transition-delay: 400ms;">
+                    <div class="text-6xl font-title text-mustard mb-2 font-black italic">1 TON+</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-xs font-bold">Produção Diária</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TICKER GALERIA -->
+    <div class="bg-charcoal py-10 overflow-hidden ticker-mask border-b border-mustard/5">
+        <div class="flex gap-6 animate-ticker whitespace-nowrap">
+            <img src="https://i.postimg.cc/k4CHyVJb/Whats-App-Image-2026-07-13-at-21-36-28-(1).jpg" class="h-80 w-[400px] object-cover rounded-[2.5rem] shadow-2xl" alt="Salgado 1">
+            <img src="https://i.postimg.cc/XqHD3Qww/Whats-App-Image-2026-07-13-at-21-36-28-(2).jpg" class="h-80 w-[400px] object-cover rounded-[2.5rem] shadow-2xl" alt="Salgado 2">
+            <img src="https://i.postimg.cc/VLvV4Pwv/Whats-App-Image-2026-07-13-at-21-36-28-(3).jpg" class="h-80 w-[400px] object-cover rounded-[2.5rem] shadow-2xl" alt="Salgado 3">
+            <img src="https://i.postimg.cc/rmqhrvjS/Whats-App-Image-2026-07-13-at-21-36-28-(4).jpg" class="h-80 w-[400px] object-cover rounded-[2.5rem] shadow-2xl" alt="Salgado 4">
+            <!-- Repetição -->
+            <img src="https://i.postimg.cc/k4CHyVJb/Whats-App-Image-2026-07-13-at-21-36-28-(1).jpg" class="h-80 w-[400px] object-cover rounded-[2.5rem] shadow-2xl" alt="Salgado 1">
+            <img src="https://i.postimg.cc/XqHD3Qww/Whats-App-Image-2026-07-13-at-21-36-28-(2).jpg" class="h-80 w-[400px] object-cover rounded-[2.5rem] shadow-2xl" alt="Salgado 2">
+            <img src="https://i.postimg.cc/VLvV4Pwv/Whats-App-Image-2026-07-13-at-21-36-28-(3).jpg" class="h-80 w-[400px] object-cover rounded-[2.5rem] shadow-2xl" alt="Salgado 3">
+            <img src="https://i.postimg.cc/rmqhrvjS/Whats-App-Image-2026-07-13-at-21-36-28-(4).jpg" class="h-80 w-[400px] object-cover rounded-[2.5rem] shadow-2xl" alt="Salgado 4">
+        </div>
+    </div>
+
+    <!-- SEÇÃO CARDÁPIO (IMAGEM 2) -->
+    <section id="cardapio" class="py-24 bg-slateDark">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-20">
+                <div class="lg:w-1/2 reveal">
+                    <h2 class="font-title text-5xl md:text-7xl mb-8 uppercase font-black leading-none text-mustard italic">Onde a Realeza <br> <span class="text-white not-italic">se alimenta.</span></h2>
+                    <p class="text-gray-400 text-xl mb-10 leading-relaxed italic">"Nossas receitas exclusivas transformam qualquer balcão em um sucesso de vendas imediato."</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12 text-xs uppercase tracking-[0.2em] font-bold">
+                        <div class="flex items-center gap-4"><i data-lucide="award" class="text-mustard"></i> Salgados Premium</div>
+                        <div class="flex items-center gap-4"><i data-lucide="package-check" class="text-mustard"></i> Pronta Entrega</div>
+                        <div class="flex items-center gap-4"><i data-lucide="chef-hat" class="text-mustard"></i> Chef Especialista</div>
+                        <div class="flex items-center gap-4"><i data-lucide="trending-up" class="text-mustard"></i> Escala Industrial</div>
+                    </div>
+                    <a href="https://wa.me/5547988884221" target="_blank" class="inline-block bg-white text-burgundy px-12 py-5 rounded-2xl font-black text-xl hover:bg-mustard transition-all shadow-xl uppercase">
+                        Solicitar Orçamento Atacado
+                    </a>
+                </div>
+                <div class="lg:w-1/2 reveal" style="transition-delay: 300ms;">
+                    <div class="relative group">
+                        <div class="absolute -inset-4 bg-mustard rounded-[3rem] blur-3xl opacity-10 group-hover:opacity-20 transition-all"></div>
+                        <img src="https://i.postimg.cc/WbYQPb8j/Whats-App-Image-2026-07-13-at-21-36-28.jpg" alt="Cardápio Oficial" class="relative rounded-[3rem] shadow-2xl border-4 border-slateDark transform -rotate-3 hover:rotate-0 transition-transform duration-700 w-full max-w-lg mx-auto">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUTOS GRID -->
+    <section id="produtos" class="py-24 bg-charcoal">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-title text-4xl md:text-6xl mb-4 font-black uppercase tracking-tighter">Nosso <span class="text-mustard italic">Tesouro</span></h2>
+                <div class="h-1.5 w-32 bg-mustard mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="group overflow-hidden rounded-[3rem] reveal relative h-[500px]">
+                    <img src="https://i.postimg.cc/VLvV4Pwv/Whats-App-Image-2026-07-13-at-21-36-28-(3).jpg" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="Produção 1">
+                    <div class="absolute inset-0 bg-gradient-to-t from-burgundy via-transparent to-transparent opacity-80"></div>
+                    <div class="absolute bottom-12 left-12">
+                        <h4 class="font-title text-4xl uppercase font-black leading-none">Insumos <br> Selecionados</h4>
+                        <p class="text-mustard uppercase font-bold tracking-widest text-sm mt-4 italic">Sabor que fideliza</p>
+                    </div>
+                </div>
+                <div class="group overflow-hidden rounded-[3rem] reveal relative h-[500px]" style="transition-delay: 200ms;">
+                    <img src="https://i.postimg.cc/rmqhrvjS/Whats-App-Image-2026-07-13-at-21-36-28-(4).jpg" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="Produção 2">
+                    <div class="absolute inset-0 bg-gradient-to-t from-burgundy via-transparent to-transparent opacity-80"></div>
+                    <div class="absolute bottom-12 left-12">
+                        <h4 class="font-title text-4xl uppercase font-black leading-none">Entrega <br> Própria</h4>
+                        <p class="text-mustard uppercase font-bold tracking-widest text-sm mt-4 italic">Pontualidade Real</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOGÍSTICA DE ENTREGAS -->
+    <section id="entrega" class="py-24 bg-slateDark border-y border-mustard/10">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="font-title text-4xl md:text-5xl mb-16 uppercase font-black tracking-widest">Calendário de <span class="text-mustard">Logística</span></h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-charcoal p-12 rounded-[2.5rem] border-b-8 border-mustard reveal">
+                    <h4 class="font-black text-2xl mb-4 italic text-mustard">SEG</h4>
+                    <p class="text-gray-300 text-xs uppercase font-black tracking-widest">Joinville e Araquari</p>
+                </div>
+                <div class="bg-charcoal p-12 rounded-[2.5rem] border-b-8 border-burgundy reveal">
+                    <h4 class="font-black text-2xl mb-4 italic text-mustard">QUA</h4>
+                    <p class="text-gray-300 text-[10px] leading-tight uppercase font-black tracking-tighter">S. Francisco, Barra Velha, Piçarras, Penha e Itajaí.</p>
+                </div>
+                <div class="bg-charcoal p-12 rounded-[2.5rem] border-b-8 border-mustard reveal">
+                    <h4 class="font-black text-2xl mb-4 italic text-mustard">QUI</h4>
+                    <p class="text-gray-300 text-xs uppercase font-black tracking-widest">Garuva, Itapoá e Paranaguá-PR.</p>
+                </div>
+                <div class="bg-charcoal p-12 rounded-[2.5rem] border-b-8 border-mustard reveal">
+                    <h4 class="font-black text-2xl mb-4 italic text-mustard">SEX</h4>
+                    <p class="text-gray-300 text-xs uppercase font-black tracking-widest">Joinville e Araquari</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCALIZAÇÃO -->
+    <section id="contato" class="py-24 bg-charcoal">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal">
+                    <h3 class="font-title text-5xl md:text-6xl mb-8 uppercase font-black leading-none italic">Sede do <br> <span class="text-mustard not-italic">Reino.</span></h3>
+                    <div class="space-y-8 text-gray-400 font-semibold uppercase tracking-widest text-xs">
+                        <div class="flex items-start gap-5">
+                            <i data-lucide="map-pin" class="text-mustard w-6 h-6 flex-shrink-0"></i>
+                            <span class="leading-relaxed text-gray-200">Rua Pedro Ávares Cabral, 50 - Boa Vista <br> Joinville SC, 89205-190.</span>
+                        </div>
+                        <div class="flex items-center gap-5">
+                            <i data-lucide="clock-4" class="text-mustard w-6 h-6"></i>
+                            <span class="text-gray-200">Segunda à Sexta: 08:00 - 17:00</span>
+                        </div>
+                        <div class="flex items-center gap-5">
+                            <i data-lucide="instagram" class="text-mustard w-6 h-6"></i>
+                            <span class="text-gray-200">@salgados_do_reino_oficial</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="h-[450px] rounded-[3rem] overflow-hidden border-2 border-mustard/20 reveal grayscale invert opacity-40 shadow-2xl">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3574.659972323381!2d-48.8315181245842!3d-26.305141977017646!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94deaf620948950d%3A0xc39c944749f7831!2sR.%20Pedro%20%C3%81lvares%20Cabral%2C%2050%20-%20Boa%20Vista%2C%20Joinville%20-%20SC!5e0!3m2!1spt-BR!2sbr!4v1715690000000!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-charcoal py-20 border-t border-mustard/10 relative">
+        <div class="container mx-auto px-4 text-center">
+            <img src="https://i.postimg.cc/y6ZJRkg6/Whats-App-Image-2026-07-13-at-21-35-24.jpg" alt="Logo" class="w-32 h-32 rounded-full mx-auto mb-10 border-4 border-mustard object-cover shadow-2xl">
+            <h2 class="font-title text-4xl mb-8 uppercase font-black tracking-[0.2em] italic text-mustard">Salgados do Reino</h2>
+            
+            <div class="mb-12 flex flex-col items-center gap-6">
+                <label class="flex items-center gap-4 cursor-pointer text-gray-500 text-xs hover:text-white transition-all group">
+                    <input type="checkbox" id="lgpd-consent" class="w-5 h-5 rounded border-mustard bg-charcoal text-mustard focus:ring-mustard">
+                    <span class="font-bold tracking-widest uppercase">Li e concordo com a <button onclick="toggleLGPD()" class="underline group-hover:text-mustard">Política de Privacidade</button>.</span>
+                </label>
+                <a href="https://wa.me/5547988884221" id="btn-final-order" class="opacity-30 pointer-events-none bg-mustard text-burgundy px-16 py-5 rounded-2xl font-black uppercase text-lg tracking-widest transition-all shadow-2xl">
+                    Solicitar Orçamento
+                </a>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8 text-[10px] text-gray-600 uppercase tracking-[0.3em] font-black">
+                <span>© 2024 Salgados do Reino - Juan Pablo Stiegel</span>
+                <button onclick="toggleLGPD()" class="hover:text-mustard transition-colors">Política de Privacidade</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL LGPD -->
+    <div id="lgpd-modal" class="fixed inset-0 z-[200] items-center justify-center bg-black/95 p-6 backdrop-blur-xl">
+        <div class="bg-slateDark border border-mustard/40 w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-[3rem] p-10 shadow-2xl relative">
+            <button onclick="toggleLGPD()" class="absolute top-8 right-8 text-gray-500 hover:text-mustard transition-colors">
+                <i data-lucide="x-circle" class="w-10 h-10"></i>
+            </button>
+            
+            <div class="prose prose-invert max-w-none">
+                <h2 class="font-title text-mustard text-4xl mb-10 uppercase italic font-black">Política de Privacidade</h2>
+                <div class="space-y-8 text-gray-300 text-sm leading-relaxed tracking-wide">
+                    <p>A <strong>Salgados do Reino</strong>, sob a gestão de <strong>Juan Pablo Stiegel</strong>, respeita integralmente a Lei Geral de Proteção de Dados (LGPD).</p>
+                    
+                    <div>
+                        <h3 class="text-white font-black uppercase tracking-[0.2em] text-xs mb-3">1. Coleta e Finalidade</h3>
+                        <p>Coletamos dados básicos como nome e telefone apenas para viabilizar orçamentos e logística de entrega solicitados pelo usuário via WhatsApp.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-white font-black uppercase tracking-[0.2em] text-xs mb-3">2. Uso de Dados</h3>
+                        <p>Seus dados são utilizados exclusivamente para fins de faturamento comercial e roteirização de entregas em SC e PR.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-white font-black uppercase tracking-[0.2em] text-xs mb-3">3. Contato do DPO (Encarregado)</h3>
+                        <p>Para qualquer solicitação de exclusão ou alteração de dados, entre em contato via: <br> 
+                        <span class="text-mustard font-bold block mt-2">reinodossalgados_vendas@hotmail.com</span>
+                        <span class="text-mustard font-bold block">WhatsApp: 47 98888-4221</span></p>
+                    </div>
+
+                    <p class="text-[10px] border-t border-white/10 pt-8 uppercase tracking-[0.3em] text-gray-500 font-black">
+                        Data de Atualização: 14 de Julho de 2026.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WHATSAPP FIXO -->
+    <a href="https://wa.me/5547988884221" target="_blank" class="fixed bottom-10 right-10 z-[150] bg-[#25D366] text-white flex items-center gap-4 px-8 py-5 rounded-[2rem] font-black text-xl shadow-2xl hover:scale-110 transition-transform animate-pulse-slow">
+        <i data-lucide="message-circle" class="w-8 h-8"></i>
+        <span>PEDIR NO ZAP</span>
+    </a>
+
+    <script>
+        lucide.createIcons();
+
+        // Animação Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Contador de Autoridade
+        const countObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = +entry.target.getAttribute('data-target');
+                    let cur = 0;
+                    const upd = () => {
+                        if (cur < target) { 
+                            cur += target/60; 
+                            entry.target.innerText = Math.ceil(cur).toLocaleString(); 
+                            setTimeout(upd, 25); 
+                        } else { 
+                            entry.target.innerText = target.toLocaleString() + '+'; 
+                        }
+                    };
+                    upd();
+                    countObserver.unobserve(entry.target);
+                }
+            });
+        });
+        document.querySelectorAll('.counter').forEach(c => countObserver.observe(c));
+
+        // LÓGICA LGPD & CONSENTIMENTO
+        const lgpdModal = document.getElementById('lgpd-modal');
+        const lgpdConsent = document.getElementById('lgpd-consent');
+        const btnOrder = document.getElementById('btn-final-order');
+
+        function toggleLGPD() {
+            lgpdModal.classList.toggle('open');
+            document.body.style.overflow = lgpdModal.classList.contains('open') ? 'hidden' : '';
+        }
+
+        lgpdConsent.addEventListener('change', function() {
+            if(this.checked) {
+                btnOrder.classList.remove('opacity-30', 'pointer-events-none');
+                btnOrder.classList.add('hover:scale-105', 'bg-mustard');
+            } else {
+                btnOrder.classList.add('opacity-30', 'pointer-events-none');
+                btnOrder.classList.remove('hover:scale-105');
+            }
+        });
+    </script>
+</body>
+</html>
